@@ -1,0 +1,491 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayush Jagaddeb — Portfolio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Integrated CSS -->
+  <style>
+  :root {
+    --bg: #0b0f14;
+    --bg-2: #121821;
+    --card: #171f2b;
+    --text: #e7edf5;
+    --muted: #9fb0c3;
+    --brand: #4da3ff;
+    --brand-2: #7c5cff;
+    --accent: #1ee1b3;
+    --ring: rgba(77,163,255,0.35);
+    --photo-size: 140px;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  /* Light theme */
+  body.light {
+    --bg: #f7f9fc;
+    --bg-2: #ffffff;
+    --card: #f2f5fb;
+    --text: #0f1621;
+    --muted: #556575;
+    --brand: #2b74ff;
+    --brand-2: #6a3cff;
+    --accent: #00b894;
+    --ring: rgba(43,116,255,0.25);
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg), var(--bg-2));
+    color: var(--text);
+    font-family: "Space Grotesk", "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    line-height: 1.6;
+  }
+  /* Navbar */
+  .nav {
+    position: sticky; top: 0; z-index: 1000;
+    backdrop-filter: saturate(1.4) blur(10px);
+    background: linear-gradient(180deg, rgba(10,14,20,0.85), rgba(10,14,20,0.4));
+    border-bottom: 1px solid rgba(125,145,165,0.12);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:0.4px; color: var(--text); text-decoration: none; }
+  .brand .logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    box-shadow: 0 8px 25px var(--ring);
+    display:inline-block;
+  }
+  .nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+  .nav-links { display: flex; gap: 16px; align-items: center; }
+  .nav-links a { opacity: 0.85; }
+  .nav-links a:hover { opacity: 1; color: var(--brand); }
+  .toggle {
+    border: 1px solid rgba(125,145,165,0.2);
+    background: transparent; color: var(--text);
+    padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  }
+  /* Layout */
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+  /* Hero */
+  .hero {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center;
+    padding: 34px 0 8px;
+  }
+  .title { font-size: 42px; line-height: 1.15; margin: 0 0 12px; }
+  .gradient { background: linear-gradient(90deg, var(--text), var(--brand)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { color: var(--muted); font-size: 18px; min-height: 26px; }
+  .type { border-right: 2px solid var(--brand); white-space: nowrap; overflow: hidden; }
+  .cta { display: flex; gap: 12px; margin-top: 18px; }
+  .btn {
+    border: 0; padding: 12px 16px; border-radius: 12px; cursor: pointer; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text);
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 12px 35px var(--ring); }
+  .btn-ghost { background: transparent; border: 1px solid rgba(125,145,165,0.25); }
+  .btn:hover { transform: translateY(-1px); }
+  .subline { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .socials { margin-top: 8px; display:flex; gap:10px; }
+  .hero-card {
+    background: radial-gradient(1200px 400px at -10% -10%, rgba(77,163,255,0.08), transparent 30%),
+                radial-gradient(1200px 400px at 120% 120%, rgba(124,92,255,0.09), transparent 30%),
+                var(--card);
+    border: 1px solid rgba(125,145,165,0.18);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 22px; display: flex; align-items: center; gap: 16px;
+  }
+  .photo {
+    width: var(--photo-size); height: var(--photo-size); border-radius: 18px; overflow: hidden; flex: none;
+    border: 2px solid rgba(125,145,165,0.25);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.35), 0 0 0 8px rgba(77,163,255,0.06);
+    background: linear-gradient(135deg, rgba(77,163,255,0.2), rgba(124,92,255,0.16));
+    display:grid; place-items:center; color: var(--muted); font-weight:600;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display:block; }
+  /* Sections */
+  section { padding: 44px 0 10px; }
+  .sec-title { font-size: 20px; font-weight: 700; letter-spacing: 0.6px; margin-bottom: 14px; }
+  .card {
+    background: var(--card); border: 1px solid rgba(125,145,165,0.18);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  }
+  .alt-card { background: transparent; border-color: transparent; box-shadow: none; }
+  .muted { color: var(--muted); }
+  /* Skills */
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    padding: 10px 12px; border-radius: 999px; background: rgba(125,145,165,0.14);
+    color: var(--text); border: 1px solid rgba(125,145,165,0.18); font-weight: 600;
+    transition: transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .chip:hover { transform: translateY(-2px); background: rgba(77,163,255,0.15); border-color: var(--brand); }
+  /* Projects */
+  .filters { display:flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .filter { padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(125,145,165,0.25); background: transparent; color: var(--text); cursor:pointer; }
+  .filter.active, .filter:hover { background: rgba(77,163,255,0.14); border-color: var(--brand); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .project {
+    display:flex; flex-direction: column; gap: 10px;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  /* QR Popup */
+.qr-popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  display: none;
+  place-items: center;
+  z-index: 2000;
+}
+
+.qr-popup.active {
+  display: grid;
+  animation: fadeIn 0.3s ease;
+}
+
+.qr-content {
+  background: var(--bg-2);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  animation: popIn 0.25s ease;
+}
+
+.qr-content img {
+  max-width: 250px;
+  border-radius: 12px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+  .project:hover { transform: translateY(-4px); }
+  .project-head { display:flex; justify-content:space-between; align-items:center; }
+  .project .meta { color: var(--muted); font-size: 14px; }
+  .project .actions { display:flex; gap: 10px; flex-wrap: wrap; }
+  .project .actions a { text-decoration: none; }
+  /* Resume */
+  .resume-actions { display:flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  /* Contact */
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  .input, .textarea {
+    background: rgba(10,14,20,0.35);
+    border: 1px solid rgba(125,145,165,0.25);
+    color: var(--text); padding: 12px 14px; border-radius: 12px; outline: none;
+  }
+  .input:focus, .textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 4px var(--ring); }
+  .textarea { min-height: 120px; resize: vertical; }
+  /* Footer */
+  .footer { margin-top: 34px; padding: 18px 0; color: var(--muted); font-size: 14px; text-align: center; }
+  /* Reveal animations */
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.show { opacity: 1; transform: none; }
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .title { font-size: 34px; }
+  }
+  </style>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        {% comment %} <span class="logo"></span> {% endcomment %}
+        <span>Ayush Jagaddeb</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="toggle" aria-label="Toggle theme">
+          <i data-feather="sun"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero reveal">
+      <div>
+        <h1 class="title">Hi, I’m <span class="gradient">Ayush Jagaddeb</span></h1>
+        <p class="tagline"><span class="type" id="typewriter"></span></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects"><i data-feather="grid"></i> View Projects</a>
+          <a class="btn btn-ghost" href="#contact"><i data-feather="mail"></i> Contact</a>
+        </div>
+        <pre class="subline">• Email: ayushjagadev012@gmail.com 
+• Phone: +91 732598**** 
+• Instagram: <a href="#" id="instaLink">@ayush_._012</a></pre>
+        <!-- Popup for QR -->
+        <div id="qrPopup" class="qr-popup">
+          <div class="qr-content">
+            <img src="{% static 'images/qr-code.png' %}" alt="Instagram QR Code">
+          </div>
+        </div>
+        <div class="socials">
+          <a class="btn btn-ghost" href="#" aria-label="GitHub"><i data-feather="github"></i></a>
+          <a class="btn btn-ghost" href="#" aria-label="LinkedIn"><i data-feather="linkedin"></i></a>
+          <a class="btn btn-ghost" href="#" aria-label="Twitter"><i data-feather="twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="photo">
+          <!-- Replace with your image path if you want -->
+          <img src="{% static 'images/profile.jpg' %}" alt="Profile photo of Ayush" />
+        </div>
+        <div>
+          <div class="sec-title">Quick Intro</div>
+          <p class="muted">
+            CS learner and developer focused on Python, Java, and modern web. Building practical apps with HTML, CSS, JS, and Django templates.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" class="reveal">
+      <div class="sec-title">About</div>
+      <div class="card">
+        <!-- Keep this for you to fill -->
+        <pre class="muted">Hi, I am a B.Tech student passionate about exploring everything related to coding and technology.
+I have strong skills in Java, Python, C, HTML, CSS, Django, Flutter, and TensorFlow.
+Over time, I have worked on projects like a movie recommendation app and gained more than average knowledge in designing websites.
+I once participated in a hackathon and look forward to building more impactful projects in the future.
+My goal is to secure a well-settled career in Artificial Intelligence and contribute to solving real-world problems.
+Outside of coding, I am a fitness enthusiast who hits the gym daily and believes in living a disciplined and healthy lifestyle.</pre>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="sec-title">Skills</div>
+      <div class="card">
+        <div class="skills">
+          <span class="chip">Python</span>
+          <span class="chip">Java</span>
+          <span class="chip">C</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">Django (templates)</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="sec-title">Projects</div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="ml">ML</button>
+        <button class="filter" data-filter="other">Other</button>
+      </div>
+      <div class="grid" id="projectGrid">
+        <article class="project card" data-tags="web">
+          <div class="project-head">
+            <h3>Weather Forecasting Site</h3>
+            <span class="meta">Web • HTML/CSS/JS</span>
+          </div>
+          <p class="muted">Simple client-side weather app fetching API data and displaying daily forecasts.</p>
+          <div class="actions">
+            {% comment %} <a class="btn btn-ghost" href="#" target="_blank"><i data-feather="external-link"></i> Live</a> {% endcomment %}
+            <a class="btn btn-ghost" href="https://github.com/ayushjagaddeb215/Weather-App.git" target="_blank"><i data-feather="code"></i> Code</a>
+          </div>
+        </article>
+
+        <article class="project card" data-tags="ml">
+          <div class="project-head">
+            <h3>Translation Tool</h3>
+            <span class="meta">GUI • Python • API</span>
+          </div>
+          <p class="muted">A simple language translation tool built with Python, enabling text conversion between different languages.</p>
+          <div class="actions">
+            <a class="btn btn-ghost" href="https://github.com/ayushjagaddeb215/CodeAlpha_Translation-Tool.git" target="_blank"><i data-feather="code"></i> Code</a>
+          </div>
+        </article>
+
+        <article class="project card" data-tags="other">
+          <div class="project-head">
+            <h3>Snake Game</h3>
+            <span class="meta">Python • Turtle</span>
+          </div>
+          <p class="muted">A classic Snake Game built with Python using the Turtle graphics module, featuring food spawning, scoring system, and smooth gameplay.</p>
+          <div class="actions">
+            {% comment %} <a class="btn btn-ghost" href="#" target="_blank"><i data-feather="external-link"></i> Live</a> {% endcomment %}
+            <a class="btn btn-ghost" href="https://github.com/ayushjagaddeb215/Internpe_Snack-Game.git" target="_blank"><i data-feather="code"></i> Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="resume" class="reveal">
+      <div class="sec-title">Resume</div>
+      <div class="card alt-card">
+        <div class="resume-actions">
+          {% comment %} <img src="{% static 'images/resume.png' %}" alt="Resume"> {% endcomment %}
+          <a class="btn btn-primary" href="{% static 'images/resume.png' %}" download>
+            <i data-feather="download"></i> Download Resume
+          </a>
+          <a class="btn btn-ghost" href="{% static 'images/resume.png' %}" target="_blank">
+            <i data-feather="file-text"></i> View Resume
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="sec-title">Contact</div>
+      <div class="card">
+      <form id="contactForm" action="{% url 'contact' %}" method="POST" class="contact-wrap" >
+           {% csrf_token %}
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" class="input" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" class="input" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="number">Phone</label>
+            <input id="number" name="number" class="input" type="text" placeholder="Your phone number" required />
+          </div>
+          <div class="field" style="grid-column: 1/-1;">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" class="textarea" placeholder="Write your message..." required></textarea>
+          </div>
+          <div>
+            <button class="btn btn-primary" type="submit"><i data-feather="send"></i> Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> Ayush Jagaddeb. All rights reserved.
+    </footer>
+  </main>
+
+  <!-- Minimal JS for interactivity -->
+  <script>
+    // Icons
+    feather.replace();
+
+    // Theme toggle with localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || (!saved && prefersLight)) {
+      document.body.classList.add('light');
+    }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      themeToggle.innerHTML = ''; feather.replace();
+    });
+
+    // Typewriter
+    const roles = [
+      'CS learner • Python • Java',
+      'Web dev with HTML • CSS • JS',
+      'Django templates enthusiast'
+    ];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    const typeEl = document.getElementById('typewriter');
+    function typeLoop() {
+      const txt = roles[roleIdx];
+      if (!deleting) {
+        typeEl.textContent = txt.slice(0, ++charIdx);
+        if (charIdx === txt.length) { deleting = true; setTimeout(typeLoop, 1200); return; }
+      } else {
+        typeEl.textContent = txt.slice(0, --charIdx);
+        if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; }
+      }
+      setTimeout(typeLoop, deleting ? 40 : 80);
+    }
+    typeLoop();
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Project filters
+    const filterBtns = document.querySelectorAll('.filter');
+    const grid = document.getElementById('projectGrid');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tag = btn.dataset.filter;
+        [...grid.children].forEach(card => {
+          const show = tag === 'all' || card.dataset.tags.includes(tag);
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    // Contact handler (demo only)
+    {% comment %} function handleContact(event) {
+      event.preventDefault();
+      const data = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        subject: document.getElementById('subject').value.trim(),
+        message: document.getElementById('message').value.trim()
+      };
+      alert('Thanks! Your message was captured locally. Connect this to a backend or service to receive emails.\\n\\n' + JSON.stringify(data, null, 2));
+      event.target.reset();
+      return false;
+    }
+    window.handleContact = handleContact; {% endcomment %}
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // QR Popup toggle
+const instaLink = document.getElementById("instaLink");
+const qrPopup = document.getElementById("qrPopup");
+
+instaLink.addEventListener("click", (e) => {
+  e.preventDefault();
+  qrPopup.classList.add("active");
+});
+
+qrPopup.addEventListener("click", () => {
+  qrPopup.classList.remove("active");
+});
+
+  </script>
+</body>
+</html>
